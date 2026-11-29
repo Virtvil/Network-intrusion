@@ -43,7 +43,6 @@ Komennon on hyvä antaa juosta hetken aikaa jotta tämä saa kerättyä kaikki p
 Näemme WiFi-Globalin pyörivän portissa 44! 
 
 ### 02. What is the MAC of the wifi-IT client?
-
 Tutkitaan seuraavaksi IT-clientin MAC-osoitetta! Laitetaan jälleen tutkinta käyntiin käyttäen komentoa 
 ```
 airodump-ng wlan0mon -w scan --manufacturer
@@ -62,12 +61,43 @@ Verrataampas tämän BSSID alla näkyviin kanaviin, ja löydämmekin pian kyseis
 Näemme MAC-osoitteen olevan _10:F9:6F:AC:53:52_!
 
 ### 03. What is the probe of 78:C1:A7:BF:72:46?
-
 Löydämme kyseisen osoitteen helpoiten vilkaisemalla jo aiemmin kaappaamiamme tuloksiamme:
 
 <img width="955" height="123" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_35_47" src="https://github.com/user-attachments/assets/7a02246a-056e-4af2-a2d0-2f972eb3ad23" />
 
 Osoitteen probe on _wifi-offices_.
+
+### What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?
+Löydämme kyseisen MAC-osoitteen jo aiemmista tehtävistä, ja näemme tämän olevan pituudeltaan 9-merkkiä.
+
+<img width="823" height="318" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_19_12" src="https://github.com/user-attachments/assets/b27998fd-d3b0-4b77-9fe1-e572db0fec38" />
+
+Tarkistamalla vihjeen näemme, että joudumme murtamaan tiedon brute force-taktiikalla. Aloitetaan lataamalla _rockyou.txt_ tiedosto:
+
+```
+wget https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt
+```
+
+Näemme edeltävistä ESSID-nimistä näiden alkavan _wifi-_ merkillä, joten lisätään lataamaamme _rockyou.txt_-tiedostoon kaikkiin salasanoihin wifi-alkuliite. Tämä onnistuu komennolla:
+
+```
+cat ~/rockyou.txt | awk '{print "wifi-" $1}' > ~/wifi-rockyou.txt
+```
+
+Ajetaan sanalistamme mdk4-työkalun avulla:
+
+```
+mdk4 wlan0mon p -t F0:9F:C2:6A:88:26 -f ~/wifi-rockyou.txt
+```
+
+Komennon rakenne:
+- p asettaa komennon tilaan jossa se ei pyri murtamaan salasanaa vaan selvittämään tukiaseman nimen.
+- t lähettää pyynnöt antamallemme tukiasemalle.
+- f lukee sanat antamastamme listasta.
+
+<img width="862" height="221" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_31_14" src="https://github.com/user-attachments/assets/d5b0433e-5a6e-43d1-be07-caa67584331c" />
+
+Onnistunut kysely! Vastaus on _wifi-free_.
 ## Lähteet:
 Karvinen 2026: Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/ Luettu 29.11.2026
 

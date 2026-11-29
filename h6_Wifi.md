@@ -98,6 +98,30 @@ Komennon rakenne:
 <img width="862" height="221" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_31_14" src="https://github.com/user-attachments/assets/d5b0433e-5a6e-43d1-be07-caa67584331c" />
 
 Onnistunut kysely! Vastaus on _wifi-free_.
+
+### 05. What is the flag in the hidden AP router behind default credentials? 
+Löydämme helposti aiemmasta kaappauksestamme _wifi-quest_ verkon.
+
+<img width="872" height="555" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_57_15" src="https://github.com/user-attachments/assets/b9bbcd43-09b8-4a22-8dd2-6503c1151b32" />
+
+Skannataan tätä käyttäen komentoa:
+
+```
+airodump-ng -c 6 --bssid F0:9F:C2:71:22:10 -w guest wlan0mon
+```
+Annetaan tämän skannata hetki, jonka jälkeen Challenge lab suosittelee meitä käyttämään Wireshark tämän tutkimiseen. Avataan aiemmat tiedot Wiresharkissa komennolla:
+
+```
+wireshark guest-01.cap 
+```
+
+<img width="882" height="497" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_23_03_29" src="https://github.com/user-attachments/assets/cd24fd32-17c4-4093-a959-43537c51832b" />
+
+Näemmekin paljon kutsuja osoitteeseen _192.168.10.1_. Kokeillaan avata tämä verkkoselaimellamme!
+
+<img width="891" height="712" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_23_25_16" src="https://github.com/user-attachments/assets/abff5eaa-2adc-41f3-97ac-aa5d71964f82" />
+
+Hmmm, osoitteemme ei näytä toimivan.
 ## Lähteet:
 Karvinen 2026: Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/ Luettu 29.11.2026
 

@@ -16,7 +16,56 @@ Siirrytään tutkimaan kohdettamme. Aloitetaan tarkistamalla ip-osoitteet tähä
 
 <img width="804" height="791" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_18_37_26" src="https://github.com/user-attachments/assets/0c090859-d7d6-46bf-887d-0b792ed10a6d" />
 
-Kaikki WLAN yhteytemme näyttävät olevan poist päältä.
+Kaikki WLAN yhteytemme näyttävät olevan pois päältä ja virtuaalikoneessa näyttää olevan useampi langaton verkkokortti. Tarkistetaan viel käytössämme olevat verkkorajapinnat komennolla ```iw dev```. 
+
+<img width="830" height="638" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_18_41" src="https://github.com/user-attachments/assets/c766e572-cc1a-4136-bf57-abfa3ddb024e" />
+
+Ahaa, yksi verkkokorteistamme näyttäisi olevan päälle! Kokeillaan laittaa päälle luentomateriaaleista tunttu _airmon-ng_-ohjelma päälle:
+
+```
+sudo airmon-ng start wlan0
+```
+
+<img width="852" height="524" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_20_35_30" src="https://github.com/user-attachments/assets/12b8498b-cda3-4e99-b4c0-0990ae7b62ba" />
+
+Monitoroinnin käynnistettyä tutkitaan nyt kanavia, tarkentaen hakuumme wlan70, käyttäen komentoa:
+
+```
+airodump-ng wlan70
+```
+
+Komennon on hyvä antaa juosta hetken aikaa jotta tämä saa kerättyä kaikki pisteet.
+
+<img width="875" height="527" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_00_01_1" src="https://github.com/user-attachments/assets/6bd5850f-9f9c-4dbc-9ee2-42eccd3fca43" />
+
+Näemme WiFi-Globalin pyörivän portissa 44! 
+
+## 02. What is the MAC of the wifi-IT client?
+
+Tutkitaan seuraavaksi IT-clientin MAC-osoitetta! Laitetaan jälleen tutkinta käyntiin käyttäen komentoa 
+```
+airodump-ng wlan0mon -w scan --manufacturer
+```
+
+<img width="893" height="678" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_28_58" src="https://github.com/user-attachments/assets/1df55eb2-92ca-4cba-8275-56da1f9a55c0" />
+
+Näemmekin heti tuloksissa wifi-IT! 
+
+<img width="893" height="315" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_28_58" src="https://github.com/user-attachments/assets/d42f76e4-d66c-4a4a-856f-c682555fbc77" />
+
+Verrataampas tämän BSSID alla näkyviin kanaviin, ja löydämmekin pian kyseisen verkon!
+
+<img width="869" height="329" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_31_44" src="https://github.com/user-attachments/assets/9b0ac485-fa30-4b97-b836-655d98e59c2e" />
+
+Näemme MAC-osoitteen olevan _10:F9:6F:AC:53:52_!
+
+## 03. What is the probe of 78:C1:A7:BF:72:46?
+
+Löydämme kyseisen osoitteen helpoiten vilkaisemalla jo aiemmin kaappaamiamme tuloksiamme:
+
+<img width="955" height="123" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_35_47" src="https://github.com/user-attachments/assets/7a02246a-056e-4af2-a2d0-2f972eb3ad23" />
+
+Osoitteen probe on _wifi-offices_.
 ## Lähteet:
 Karvinen 2026: Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/ Luettu 29.11.2026
 

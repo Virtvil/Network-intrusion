@@ -173,8 +173,20 @@ aircrack-ng wpa-psk-01.cap -w rockyou.txt
 
 Ja näin on salasanamme murrettu!
 ## b) Kirjoita raportti siitä mitä opit ja mitkä asia yllättivät sinut kun tutustuit harjoitukseen.
+<img width="1210" height="861" alt="Näyttökuva 2026-11-30 004745" src="https://github.com/user-attachments/assets/29a1b8c0-9591-4330-9ba9-ddacb03ff38f" />
+
+Oli erittäin mielenkiintoista päästä tutustumaan wifi-hyökkäyksiin ja nähdä kuinka helppoa tämä loppujen lopuksi on. Vaikka sanonkin tämän olevan "helppoa" olivat tehtävät silti hankalia ja erittäin aikaavieviä.
+
+Itseäni yllätti varsinkin kuinka helppoa on selvittää verkkojen nimiä ja kuinka nämä ovat, aivan kuten Lari mainitsikin, paikallaan lähinnä osoittaakseen, että hyökkääjä on toiminut pahantahtoisisesti. 
+
+Tehtävien parissa olisin kaivannut ehkä enemmän käsittelyä tunneilla, sillä asia tuntui kulkevan lähinnä muutamaa komentoa tutkimalla. Aihetta voisi mielestäni tutkia paljon laajemmin ja jäinkin kaipaamaan syventäviä opintoja, sillä aihe tuntuu mielenkiintoiselta ja vain yhden viikon käsittelyssä tuntuu, että ainakin itseltäni jäi paljon oppimatta.
 
 ## c) Miten suhtautumisesi WLanin turvallisuuteen muuttui sen jälkeen kun teit harjoitukset?
+Harjoitukset herättivät itsessäni paljon ajatuksia, lähinnä liittyen WiFi-verkkojen turvallisuuteen. Tehtävissä painoittuivat varsinkin heikkojen salasanojen turvattomuus ja se kuinka helppoa verkosta tietoja on kerätä pelkästään tarkkailemalla verkkoliikennettä. 
+
+Tehtävät painottivat varsinkin tietoturvan heikointa lenkkiä: käyttäjää.
+
+Kaipaisin tosiaan tehtäviin liittyen enemmän käsittelyä, sillä aihe on mielenkiintoinen ja varsinkin omassa tapauksessani tehtävissä käytettävät käskyt ovat usein täysin uusia.
 ## Lähteet:
 Karvinen 2026: Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/ Luettu 29.11.2026
 

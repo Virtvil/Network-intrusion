@@ -100,20 +100,52 @@ Komennon rakenne:
 Onnistunut kysely! Vastaus on _wifi-free_.
 
 ### 05. What is the flag in the hidden AP router behind default credentials? 
-Yritin alunperin tehtävässä päästä käsiksi managed-rajapintojen kautta verkkoon, käyttäen wlan0 rajapintaa, mutta laitteisto kiukutteli väittäen ettei tätä ole. Yritin samaa uudelleen wlan1 ja wlan2 rajapinnoissa, mutta en saanut minkäänlaisia tuloksia joten luovutin ja siirryin läpikävelyn pariin. Tämä suositteli luomaan _free.conf_- tiedoston ja antamaan tälle sisällöksi:
+Edelliset rajapintamme ovat jo meille tuttuja, komennosta ```iw dev```, mutta ovat ne silti järkevää ajaa uudelleen.
+
+Kaikki rajapintamme (interface), näyttivät kuitenkin samalta, joten päätin lähteä tutkimaan näitä yksi kerrallaan ja etsimään löytyykö haluttu BSSID F0:9F:C2:6A:88:26 kyseiseltä laitteelta.
+
+Löysinkin osoitteemme wlan1 rajapinnasta seuraavilla komennoilla (jotka olin jo toistanut aiemmin wlan0 variaatiolla):
+
 ```
-network={
-	ssid="$ESSID"
-	key_mgmt=NONE
-	scan_ssid=1
-}
+sudo ip link set wlan1 up
+```
+```
+sudo iw dev wlan1 scan | grep -i -A30 -B10 "f0:9f:c2:6a:88:26"
 ```
 
-Tämän jälkeen annamme terminaalissa komennon ```wpa_supplicant -Dnl80211 -iwlan2 -c free.conf``` ja avaamme uuden terminaalin jolle annamme root-oikeudet ja komennon ```dhclient wlan2 -v```. Tämän PITÄISI antaa meille IP osoitteen 192.168.16.1, mutta itse en saanut mitään...
+<img width="718" height="509" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_04_52" src="https://github.com/user-attachments/assets/d3d77ce1-015e-419b-9416-673f3037fc74" />
 
-<img width="741" height="425" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_23_43_49" src="https://github.com/user-attachments/assets/f05d84ef-d5f2-43cb-8e0a-7dfbd1f3f4dc" />
 
-Tehtävä tuntui olevan hieman kirottu ja toimimaton...
+Aiemmassa tehtävässä olimme selvittäneet wifi-free ESSID, lähdettiin nyt muodostamaan yhteyttä, hakien IP-osoite DHCP:llä.
+
+```
+sudo iw dev wlan1 connect wifi-free
+```
+```
+sudo dhclient wlan1
+```
+```
+ip addr show wlan1
+```
+
+<img width="726" height="175" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_12_09" src="https://github.com/user-attachments/assets/af0e23d3-7a50-4e5f-9d8d-647e71f11bb7" />
+
+Kappas, löysimme IP-osoitteen 192.168.16.1! Skannataan se nmap-komennolla:
+
+```
+nmap -sV 192.168.16.1
+```
+
+<img width="714" height="212" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_12_25" src="https://github.com/user-attachments/assets/73f9a357-e38a-4437-a5c2-ad0a1b019e6a" />
+
+Porttiskannaus paljastaa kohteessa pyörivän apache-palvelimen, käydäänpäs kurkkaamassa sitä verkossa.
+
+<img width="880" height="752" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_15_17" src="https://github.com/user-attachments/assets/4348d34c-0957-448f-8efc-45a4e0f72510" />
+
+Suuntaamalla osoitteeseen, aukeaa tästä sivu, jonne pystyi kirjautumaan tunnuksilla admin ja salasanalla admin.
+
+<img width="881" height="625" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_15_34" src="https://github.com/user-attachments/assets/31670be2-e34a-4a08-8556-5cf16f47ebf1" />
+
 ### 6. What is the flag on the AP router of the wifi-guest network?
 
 Löydämme helposti aiemmasta kaappauksestamme _wifi-quest_ verkon.

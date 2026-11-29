@@ -2,14 +2,16 @@
 - Kurssi: Verkkoon tunkeutuminen ja tiedustelu (Karvinen 2026)
 - Opettaja: Tero Karvinen & Lari Iso-Anttila
 - Raportin kirjoittaja: Vili Virtanen
-## Introduction
+## a) Tutustu wifi challenge lab 2.1 harjoitus ympäristöön
+
+### Introduction
 _00. What is the contents of the file /root/flag.txt on the VM?_
 
 Aloitin tehtävän nopeuttamalla omaa toimintaani korottamalla ittelleni sudo-oikeudet käyttämällä komentoa ```sudo su```. Tämän jälkeen lähdin suuntaamaan laitteen _etc_-kansioon, mutta huomasinkin näppäimistön olevan englanninkielisessä layoutissa. Vaihdoin näppäimistön suomalaiseen asetelmaan komennolla ```setxkbmap fi``` ja suuntasin _etc_-hakemistoon komennolla ```cd etc``` ja tarkistin kansion sisällön ```ls```-komennolla ja halutun ensimmäisen lipun ```cat flag.txt```-komennolla.
 
 <img width="725" height="202" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_18_19_34" src="https://github.com/user-attachments/assets/9ff1045b-c506-45d9-b771-91b580309c59" />
 
-## Recon-01
+### Recon-01
 _01. What is the channel that the wifi-global Access Point is currently using?_
 
 Siirrytään tutkimaan kohdettamme. Aloitetaan tarkistamalla ip-osoitteet tähän asti tutuksi tulleella ```ip a```-komennolla.
@@ -20,7 +22,7 @@ Kaikki WLAN yhteytemme näyttävät olevan pois päältä ja virtuaalikoneessa n
 
 <img width="830" height="638" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_21_18_41" src="https://github.com/user-attachments/assets/c766e572-cc1a-4136-bf57-abfa3ddb024e" />
 
-Ahaa, yksi verkkokorteistamme näyttäisi olevan päälle! Kokeillaan laittaa päälle luentomateriaaleista tunttu _airmon-ng_-ohjelma päälle:
+Ahaa, yksi verkkokorteistamme näyttäisi olevan päällä ja antavan signaalia! Kokeillaan laittaa päälle luentomateriaaleista tuttu _airmon-ng_-ohjelma:
 
 ```
 sudo airmon-ng start wlan0
@@ -40,7 +42,7 @@ Komennon on hyvä antaa juosta hetken aikaa jotta tämä saa kerättyä kaikki p
 
 Näemme WiFi-Globalin pyörivän portissa 44! 
 
-## 02. What is the MAC of the wifi-IT client?
+### 02. What is the MAC of the wifi-IT client?
 
 Tutkitaan seuraavaksi IT-clientin MAC-osoitetta! Laitetaan jälleen tutkinta käyntiin käyttäen komentoa 
 ```
@@ -59,7 +61,7 @@ Verrataampas tämän BSSID alla näkyviin kanaviin, ja löydämmekin pian kyseis
 
 Näemme MAC-osoitteen olevan _10:F9:6F:AC:53:52_!
 
-## 03. What is the probe of 78:C1:A7:BF:72:46?
+### 03. What is the probe of 78:C1:A7:BF:72:46?
 
 Löydämme kyseisen osoitteen helpoiten vilkaisemalla jo aiemmin kaappaamiamme tuloksiamme:
 

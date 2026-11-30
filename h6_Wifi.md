@@ -5,14 +5,16 @@
 ## a) Tutustu wifi challenge lab 2.1 harjoitus ympäristöön
 
 ### Introduction
-_00. What is the contents of the file /root/flag.txt on the VM?_
+
+## 00. What is the contents of the file /root/flag.txt on the VM?
 
 Aloitin tehtävän nopeuttamalla omaa toimintaani korottamalla ittelleni sudo-oikeudet käyttämällä komentoa ```sudo su```. Tämän jälkeen lähdin suuntaamaan laitteen _etc_-kansioon, mutta huomasinkin näppäimistön olevan englanninkielisessä layoutissa. Vaihdoin näppäimistön suomalaiseen asetelmaan komennolla ```setxkbmap fi``` ja suuntasin _etc_-hakemistoon komennolla ```cd etc``` ja tarkistin kansion sisällön ```ls```-komennolla ja halutun ensimmäisen lipun ```cat flag.txt```-komennolla.
 
 <img width="725" height="202" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_18_19_34" src="https://github.com/user-attachments/assets/9ff1045b-c506-45d9-b771-91b580309c59" />
 
-### Recon-01
-_01. What is the channel that the wifi-global Access Point is currently using?_
+### Recon
+
+### 01. What is the channel that the wifi-global Access Point is currently using?
 
 Siirrytään tutkimaan kohdettamme. Aloitetaan tarkistamalla ip-osoitteet tähän asti tutuksi tulleella ```ip a```-komennolla.
 
@@ -67,7 +69,7 @@ Löydämme kyseisen osoitteen helpoiten vilkaisemalla jo aiemmin kaappaamiamme t
 
 Osoitteen probe on _wifi-offices_.
 
-### What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?
+### 04. What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?
 Löydämme kyseisen MAC-osoitteen jo aiemmista tehtävistä, ja näemme tämän olevan pituudeltaan 9-merkkiä.
 
 <img width="823" height="318" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_19_12" src="https://github.com/user-attachments/assets/b27998fd-d3b0-4b77-9fe1-e572db0fec38" />
@@ -98,6 +100,8 @@ Komennon rakenne:
 <img width="862" height="221" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_22_31_14" src="https://github.com/user-attachments/assets/d5b0433e-5a6e-43d1-be07-caa67584331c" />
 
 Onnistunut kysely! Vastaus on _wifi-free_.
+
+### OPN
 
 ### 05. What is the flag in the hidden AP router behind default credentials? 
 Edelliset rajapintamme ovat jo meille tuttuja, komennosta ```iw dev```, mutta ovat ne silti järkevää ajaa uudelleen.
@@ -146,7 +150,7 @@ Suuntaamalla osoitteeseen, aukeaa tästä sivu, jonne pystyi kirjautumaan tunnuk
 
 <img width="881" height="625" alt="VirtualBox_WiFiChallenge Lab v2 5 1_30_11_2026_01_15_34" src="https://github.com/user-attachments/assets/31670be2-e34a-4a08-8556-5cf16f47ebf1" />
 
-### 6. What is the flag on the AP router of the wifi-guest network?
+### 06. What is the flag on the AP router of the wifi-guest network?
 
 Löydämme helposti aiemmasta kaappauksestamme _wifi-quest_ verkon.
 
@@ -170,6 +174,8 @@ Näemmekin paljon kutsuja osoitteeseen _192.168.10.1_. Kokeillaan avata tämä v
 <img width="891" height="712" alt="VirtualBox_WiFiChallenge Lab v2 5 1_29_11_2026_23_25_16" src="https://github.com/user-attachments/assets/abff5eaa-2adc-41f3-97ac-aa5d71964f82" />
 
 Hmmm, osoitteemme ei näytä toimivan... Wireshark näyttää kirjautumissivuston käyttäjänimeksi _"free1"_ ja salasanaksi _"Jylliq8UajZlfEK"_.
+
+### PSK
 
 ### 08. What is the wifi-mobile AP password?
 Kaapataan jälleen näkyvät verkot komennolla:

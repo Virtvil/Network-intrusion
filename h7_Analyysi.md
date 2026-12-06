@@ -54,16 +54,12 @@ Milloin käytetään?
 
 Wiresharkilla voidaan kaapata ja analysoida verkkopaketteja.
 
-Asennus ja käynnistys
+Käynnistys
 ```
-bash
-sudo apt update
-sudo apt install wireshark
-wireshark --version
 wireshark
 ```
 
-PCAP-tiedoston tutkiminen
+**PCAP-tiedoston tutkiminen**
 
 ```
 Avaa Wireshark.
@@ -146,7 +142,7 @@ Tutki käytössä olevaa modulaatiota.
 Kuuntele lähetystä ja tee havaintoja.
 ```
 
-Modulaatiot
+**Modulaatiot**
 
 | Modulaatio |Selitys |
 | ------------- | ------------- |
@@ -159,7 +155,7 @@ Modulaatiot
 
 Muista: eri radiolähetykset käyttävät erilaisia modulaatiotapoja.
 
-rtl_433
+**rtl_433**
 
 Ohjelmaa käytetään erityisesti 433 MHz:n alueen laitteiden radiolähetysten tunnistamiseen ja analysointiin.
 
@@ -173,7 +169,7 @@ Tallennetun näytteen analysointi:
 rtl_433 -r tiedosto.cs8
 ```
 
-Universal Radio Hacker (URH)
+**Universal Radio Hacker (URH)**
 
 URH on ohjelma radiotaajuussignaalien tarkempaan tutkimiseen.
 
@@ -271,7 +267,7 @@ Hyödyllisiä Mininet-komentoja:
 | dump | Näyttää laitteiden tiedot |
 | exit | Poistuu Mininetistä |
 
-Ryu Controller
+**Ryu Controller**
 
 Ryu on SDN-verkon ohjain.
 
@@ -294,7 +290,7 @@ ssh mininet@192.168.56.105
 ```
 Korvaa IP-osoite oikealla osoitteella!!!!
 
-Verkkoliikenteen tarkkailu
+**Verkkoliikenteen tarkkailu**
 
 Tärkeät työkalut:
 
@@ -330,7 +326,7 @@ iw dev
 
 Näyttää langattomat verkkoliittymät.
 
-Monitor Mode
+**Monitor Mode**
 
 Monitor Mode mahdollistaa langattoman verkkoliikenteen passiivisen tarkkailun tuetulla verkkokortilla.
 
@@ -369,7 +365,7 @@ Tarkastele asiakkaiden ja tukiasemien välisiä havaintoja.
 Vertaa havaintoja tehtävänannossa annettuihin tietoihin.
 ```
 
-Wi-Fi-löydösten tulkinta
+**Wi-Fi-löydösten tulkinta**
 
 Jos tehtävä kysyy tukiaseman kanavaa, etsi kyseisen BSSID:n yhteydessä näkyvä Channel-arvo.
 
@@ -403,16 +399,16 @@ ARP vs. DNS
 | TCP | Luotettava tiedonsiirto |
 | UDP | Yhteydetön tiedonsiirto |
 
-ARP-liikenteen tutkiminen
+**ARP-liikenteen tutkiminen**
 
 Wiresharkissa:
 
 Tarkastele:
 ```
-    ARP Request -viestejä.
-    ARP Reply -viestejä.
-    Lähettäjän IP- ja MAC-osoitteita.
-    Vastaanottajan IP- ja MAC-osoitteita.
+ARP Request -viestejä.
+ARP Reply -viestejä.
+Lähettäjän IP- ja MAC-osoitteita.
+Vastaanottajan IP- ja MAC-osoitteita.
 ```
 ARP-spoofing eli ARP-myrkytys tarkoittaa ARP-tietojen väärentämistä. Se voi mahdollistaa liikenteen ohjaamisen väärälle laitteelle. Tutki ilmiötä vain eristetyssä laboratorioympäristössä.
 

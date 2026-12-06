@@ -7,7 +7,7 @@ Tämä lunttilappu kokoaa aikaisempien harjoitusten tärkeimmät työkalut, kome
 
 Alkuperäiset raportit löytyvät GitHub-repositoriosta: https://github.com/Virtvil/Network-intrusion
 
-Perusperiaate Capture The Flag tehtävään: Tutki ensin, kerää tietoa, tunnista protokolla ja valitse vasta sitten sopiva työkalu.
+Perusperiaate Capture The Flag tehtävään: Tutki ensin, kerää tietoa, tunnista protokolla ja valitse tähän sopiva työkalu.
 
 ### 1. Linux ja Kali – peruskomennot
 
@@ -49,14 +49,7 @@ lo = Loopback eli koneen sisäinen verkkoliittymä
 
 Milloin käytetään?
 
-- Kun tehtävässä annetaan PCAP-tiedosto tai pitää selvittää, mitä verkkoliikenteessä tapahtuu.
-
-Wiresharkilla voidaan kaapata ja analysoida verkkopaketteja.
-
-Käynnistys
-```
-wireshark
-```
+- Kun tehtävässä annetaan PCAP-tiedosto tai on selvitettävä mitä verkkoliikenteessä tapahtuu.
 
 **PCAP-tiedoston tutkiminen**
 
@@ -86,7 +79,7 @@ Tärkeimmät Wireshark-filtterit
 
 TCP/IP-mallin neljä kerrosta 
 
-Kun tehtävässä pyydetään tunnistamaan TCP/IP-mallin kerrokset paketista, etsi seuraavat tiedot:
+Jos sattuu, että tehtävissä olisi tunnistettava TCP/IP-mallin kerrokset paketista, etsi seuraavat tiedot:
 
 | Kerros | Esimerkki | Mitä tarkoittaa? |
 | ------------- | ------------- | ------------- |
@@ -109,7 +102,7 @@ Kuinka monta pakettia kaappaus sisältää?
 Näkyykö MAC-osoitteita?
 ```
 
-Huomaa, että satunnaistettu MAC-osoite ei välttämättä paljasta laitteen valmistajaa.
+Huom! Satunnaistettu MAC-osoite ei välttämättä paljasta laitteen valmistajaa!
 
 ### 3. SDR – radioliikenteen tutkiminen
 
@@ -183,7 +176,7 @@ Avaa URH.
 Valitse File > Open.
 Avaa tallennettu radiosignaalitiedosto.
 Tarkastele signaalin yleiskuvaa.
-Käytä Autodetect parameters -toimintoa.
+Käytä Autodetect parameters-toimintoa.
 Tutki löydettyä modulaatiota.
 Vaihda Signal View > Demodulated.
 Tarkastele purettua bittijonoa.
@@ -328,8 +321,6 @@ Näyttää verkkoliittymät ja niiden IP-osoitteet.
 iw dev
 ```
 
-Näyttää langattomat verkkoliittymät.
-
 **Monitor Mode**
 
 Monitor Mode mahdollistaa langattoman verkkoliikenteen passiivisen tarkkailun tuetulla verkkokortilla.
@@ -358,11 +349,11 @@ Wi-Fi-terminologia
 | Probe Request | Asiakkaan lähettämä verkon etsintäpyyntö |
 | Monitor Mode | Langattoman liikenteen tarkkailutila |
 
-Wi-Fi-tutkimuksen eteneminen
+Wi-Fi-tutkiminen
 ```
 Tarkista käytettävissä olevat verkkokortit.
 Tunnista langattomat verkkoliittymät.
-Tarkista, onko käytettävissä monitorointitila.
+Tarkista onko käytettävissä monitorointitila.
 Tutki laboratorioympäristön tukiasemia.
 Kirjaa SSID, BSSID ja kanava.
 Tarkastele asiakkaiden ja tukiasemien välisiä havaintoja.
@@ -385,11 +376,11 @@ ARP:n tehtävänä on selvittää IP-osoitetta vastaava MAC-osoite lähiverkossa
 
 ARP:n toiminta
 ```
-    Laite haluaa lähettää tietoa toiselle IP-osoitteelle.
-    Laite tarkistaa, löytyykö kohteen MAC-osoite ARP-välimuistista.
-    Jos osoitetta ei löydy, laite lähettää ARP Request -pyynnön.
-    Kohde tai verkon oikea laite vastaa ARP Reply -viestillä.
-    IP-osoite ja MAC-osoite voidaan yhdistää.
+Laite haluaa lähettää tietoa toiselle IP-osoitteelle.
+Laite tarkistaa löytyykö kohteen MAC-osoite ARP-välimuistista.
+Jos osoitetta ei löydy, laite lähettää ARP Request -pyynnön.
+Kohde tai verkon oikea laite vastaa ARP Reply -viestillä.
+IP-osoite ja MAC-osoite voidaan yhdistää.
 ```
 
 ARP vs. DNS
@@ -409,12 +400,12 @@ Wiresharkissa:
 
 Tarkastele:
 ```
-ARP Request -viestejä.
-ARP Reply -viestejä.
+ARP Request-viestejä.
+ARP Reply-viestejä.
 Lähettäjän IP- ja MAC-osoitteita.
 Vastaanottajan IP- ja MAC-osoitteita.
 ```
-ARP-spoofing eli ARP-myrkytys tarkoittaa ARP-tietojen väärentämistä. Se voi mahdollistaa liikenteen ohjaamisen väärälle laitteelle. Tutki ilmiötä vain eristetyssä laboratorioympäristössä.
+ARP-spoofing eli ARP-myrkytys tarkoittaa ARP-tietojen väärentämistä. Se voi mahdollistaa liikenteen ohjaamisen väärälle laitteelle. IRROITA NETTI!
 
 ### 8. Pikaopas – mikä työkalu mihinkin?
 | Tehtävänannossa esiintyy | Työkalu |

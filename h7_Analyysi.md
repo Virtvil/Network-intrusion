@@ -459,7 +459,19 @@ Vaikuttaa että kyseinen esimerkkikaappaus on lähinnä yhteydenotto Linux-laitt
 
 <img width="1330" height="855" alt="VirtualBox_Kali_06_12_2026_22_58_12" src="https://github.com/user-attachments/assets/764c4672-c6ac-45e8-8ff5-af80c70bac32" />
 
-Kaikenkaikkiaan yhteyden luonnissa ja purkamisessa on näyttänyt kestävän vain 10 sadasosasekunttia. (Aloitusaika aiemmin mainittu 12:38:05, päättymisaika 12:38:15).
+Host-laite pyytää tässä tapauksessa kirjoittamaan kohteelle:
+
+```
+Enable Role Switch: true
+Enable Hold Mode: true
+Enable Sniff Mode: true
+Enable Park Mode: true
+```
+
+<img width="861" height="338" alt="VirtualBox_Kali_06_12_2026_23_06_28" src="https://github.com/user-attachments/assets/24647754-9bb6-4c89-8d1d-a80b8f891beb" />
+
+
+Kaikenkaikkiaan yhteyden luonnissa ja purkamisessa on näyttänyt kestävän vain 10 sadasosasekunttia (aloitusaika aiemmin mainittu 12:38:05, päättymisaika 12:38:15).
 
 ## Lähteet: 
 

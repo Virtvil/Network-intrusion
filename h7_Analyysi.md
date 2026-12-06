@@ -33,7 +33,6 @@ Perusperiaate Capture The Flag tehtävään: Tutki ensin, kerää tietoa, tunnis
 
 ### Verkkoliittymien tunnistaminen
 ```
-bash
 ip a
 ip route
 iw dev

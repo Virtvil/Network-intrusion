@@ -435,8 +435,36 @@ ARP-spoofing eli ARP-myrkytys tarkoittaa ARP-tietojen väärentämistä. Se voi 
 | Verkkopakettien kaappaus | tcpdump |
 
 ## a) Analysoi signaali
+Päätin lähteä tutkimaan tehtävässä Bluetooth signaalia käyttäen WireSharkia, sillä koin aiheen kiinnostavaksi, emmekä ole tunneilla aiemmin tutkineet Bluetooth signaaleja! Aloitin siirtymällä WireSharkin SampleCaptures-sivustella ja lataamalla täältä itselleni kaapatun ```l2ping.cap``` Bluetooth-signaalin.
+
+Dokumentaatio kertoo meille signaalista seuraavaa:
+- Signaali on kaapattu Linuxin BlueZ-Bluetooth-ohjelmistopinolla.
+- Kaappaukseen on käytetty hcidump-työkalua.
+- Liikenne on tuotettu Linuxin l2ping-komennolla.
+
+Näemme heti toisen laitteen olevan Motorola-valmistajan laite.
+
+<img width="1302" height="799" alt="VirtualBox_Kali_06_12_2026_22_33_45_MOTOROLA" src="https://github.com/user-attachments/assets/c77de8ce-710c-4d8b-a7b7-4f726a6c3f23" />
+
+
+Avaamalla ensimmäisen paketin näemme kaappauksen ajankohtana 10.4.2006, klo 12:38.
+
+<img width="1302" height="799" alt="VirtualBox_Kali_06_12_2026_22_33_45_AIKA" src="https://github.com/user-attachments/assets/a20075b2-4b08-4df9-a701-a1a80f42b4ec" />
+
+Käyttämällä ```btl2cap```-seulontaa näemme laitteiden välisen liikenteen, jossa laitteet lähettävät toisilleen echo-pyynnöt ja vastaukset.
+
+<img width="974" height="255" alt="VirtualBox_Kali_06_12_2026_22_46_23" src="https://github.com/user-attachments/assets/d7e39056-e02a-4944-b96e-158656f38a51" />
+
+Vaikuttaa että kyseinen esimerkkikaappaus on lähinnä yhteydenotto Linux-laitteen ja Motorola-laitteen välillä. Tutkimalla paketteja ei näiden välillä vaihdeta salasanoja vaan laitteiden välillä luodaan simppeli linkityksen menettelytapa. 
+
+<img width="1330" height="855" alt="VirtualBox_Kali_06_12_2026_22_58_12" src="https://github.com/user-attachments/assets/764c4672-c6ac-45e8-8ff5-af80c70bac32" />
+
+Kaikenkaikkiaan yhteyden luonnissa ja purkamisessa on näyttänyt kestävän vain 10 sadasosasekunttia. (Aloitusaika aiemmin mainittu 12:38:05, päättymisaika 12:38:15).
+
 ## Lähteet: 
 
 Karvinen 2026: Verkkoon tunkeutuminen ja tiedustelu. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/ Luettu 6.12.2026
 
-Virtanen 2026. Network Intrusion. Luettavissa: https://github.com/Virtvil/Network-intrusion Luettu 6.12.2026
+Virtanen 2026: Network Intrusion. Luettavissa: https://github.com/Virtvil/Network-intrusion Luettu 6.12.2026
+
+Wireshark s.a: SampleCaptures Bluetooth. Luettavissa: https://wiki.wireshark.org/samplecaptures#bluetooth Luettu 6.12.2026

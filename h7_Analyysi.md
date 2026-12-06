@@ -238,7 +238,12 @@ Kun tehtävässä käsitellään virtuaalisia verkkoja, kytkimiä, verkkolaittei
 
 Mininet mahdollistaa virtuaalisten verkkojen rakentamisen ja tutkimisen.
 
-Mininetin käynnistäminen
+Käynnistäessä mininet muista seuraavat:
+```
+sudo loadkeys fi
+sudo ip link set eth1 up
+sudo dhclient eth1
+```
 
 Esimerkki yksinkertaisesta topologiasta:
 

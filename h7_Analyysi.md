@@ -40,11 +40,11 @@ iw dev
 ```
 
 Yleisimmät verkkoliittymien nimien alkuosat:
-
+```
 en = Ethernet eli langallinen verkkoyhteys
 wl = WLAN eli langaton verkkoyhteys
 lo = Loopback eli koneen sisäinen verkkoliittymä
-
+```
 
 ### 2. Wireshark – verkkoliikenteen analysointi
 
